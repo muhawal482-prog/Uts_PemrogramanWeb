@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title>Usaha Peternakan Ayam Petelur</title>
+
+	<link rel="stylesheet" href="css/bootstrap-grid.css" type="text/css">
+	<link rel="stylesheet" href="css/styles.css" type="text/css">
+
+	<!-- GOOGLE FONT -->
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+	<style>
+
+		body{
+			background-color:#f5eeee;
+			margin:0;
+			padding:0;
+			font-family:'Poppins', sans-serif;
+		}
+
+		h1,h2,h3{
+			font-family:'Playfair Display', serif;
+		}
+
+		.project-container{
+			background-color:white;
+			max-width:1200px;
+			margin:0 auto;
+			box-shadow:0 0 30px rgba(0,0,0,0.1);
+		}
+
+		/* HERO */
+
+		.image-container{
+			position:relative;
+			overflow:hidden;
+		}
+
+		.full-width-image{
+			width:100%;
+			height:600px;
+			object-fit:cover;
+			filter:brightness(70%);
+		}
+
+		.project-title{
+			position:absolute;
+			top:50%;
+			left:50%;
+			transform:translate(-50%,-50%);
+			color:white;
+			font-size:65px;
+			text-align:center;
+			line-height:130%;
+			text-shadow:0 5px 20px rgba(0,0,0,0.5);
+		}
+
+		/* BREADCRUMB */
+
+		.breadcrumb{
+			padding:22px;
+			background-color:#f8f1f1;
+			font-size:14px;
+		}
+
+		.breadcrumb a{
+			color:#6b0f1a;
+			text-decoration:none;
+		}
+
+		/* SECTION */
+
+		.project{
+			padding:90px 70px;
+		}
+
+		.maroon{
+			background-color:#ead1d5;
+		}
+
+		h2{
+			color:#6b0f1a;
+			font-size:45px;
+			margin-bottom:30px;
+		}
+
+		p,li{
+			color:#333;
+			line-height:190%;
+			font-size:18px;
+		}
+
+		/* HIGHLIGHT */
+
+		.highlight-box{
+			display:flex;
+			flex-wrap:wrap;
+			gap:20px;
+			margin-top:50px;
+		}
+
+		.highlight-card{
+			flex:1;
+			min-width:220px;
+			background:white;
+			padding:30px;
+			border-radius:20px;
+			box-shadow:0 8px 25px rgba(0,0,0,0.08);
+			transition:0.4s;
+		}
+
+		.highlight-card:hover{
+			transform:translateY(-5px);
+		}
+
+		.highlight-card h3{
+			color:#6b0f1a;
+			margin-bottom:15px;
+			font-size:28px;
+		}
+
+		/* STATS */
+
+		.stats{
+			display:flex;
+			justify-content:center;
+			gap:30px;
+			flex-wrap:wrap;
+			margin-top:60px;
+		}
+
+		.stat-box{
+			background:white;
+			padding:35px;
+			border-radius:25px;
+			width:220px;
+			text-align:center;
+			box-shadow:0 8px 25px rgba(0,0,0,0.08);
+		}
+
+		.stat-box h3{
+			font-size:50px;
+			color:#6b0f1a;
+			margin-bottom:10px;
+		}
+
+		/* BUTTON */
+
+		.button{
+			border:2px solid white;
+			color:white;
+			padding:14px 30px;
+			border-radius:40px;
+			text-decoration:none;
+			display:inline-block;
+			margin-top:20px;
+			transition:0.3s;
+			font-weight:500;
+		}
+
+		.button:hover{
+			background:white;
+			color:#6b0f1a;
+		}
+
+		/* WHY US */
+
+		.why-us{
+			display:grid;
+			grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+			gap:25px;
+			margin-top:50px;
+		}
+
+		.why-card{
+			background:white;
+			padding:35px;
+			border-radius:20px;
+			box-shadow:0 5px 20px rgba(0,0,0,0.08);
+			transition:0.4s;
+		}
+
+		.why-card:hover{
+			transform:translateY(-5px);
+		}
+
+		.why-card h3{
+			color:#6b0f1a;
+			margin-bottom:15px;
+		}
+
+		/* MODERN SLIDER */
+
+		.modern-slider{
+			position:relative;
+			width:100%;
+			height:650px;
+			overflow:hidden;
+			border-radius:25px;
+			cursor:pointer;
+			box-shadow:0 15px 40px rgba(0,0,0,0.2);
+			margin-top:40px;
+		}
+
+		.modern-slider img{
+			position:absolute;
+			width:100%;
+			height:100%;
+			object-fit:cover;
+			opacity:0;
+			transition:opacity 0.8s ease-in-out;
+		}
+
+		.modern-slider img.active{
+			opacity:1;
+		}
+
+		/* DOTS */
+
+		.slider-dots{
+			position:absolute;
+			bottom:25px;
+			width:100%;
+			display:flex;
+			justify-content:center;
+			gap:12px;
+			z-index:10;
+		}
+
+		.dot{
+			width:14px;
+			height:14px;
+			border-radius:50%;
+			background-color:rgba(255,255,255,0.5);
+			transition:0.3s;
+			cursor:pointer;
+		}
+
+		.dot.active{
+			background-color:white;
+			transform:scale(1.2);
+		}
+
+		/* FOOTER */
+
+		footer{
+			text-align:center;
+			padding:100px 20px;
+			background-color:#6b0f1a;
+			color:white;
+		}
+
+		footer h2{
+			color:white;
+			font-size:50px;
+		}
+
+		footer p{
+			color:#ffeaea;
+			font-size:20px;
+		}
+
+		footer a{
+			color:#ffd6d6;
+			text-decoration:none;
+			font-weight:bold;
+		}
+
+		footer a:hover{
+			color:white;
+		}
+
+		/* RESPONSIVE */
+
+		@media(max-width:768px){
+
+			.project{
+				padding:50px 25px;
+			}
+
+			.project-title{
+				font-size:38px;
+			}
+
+			h2{
+				font-size:32px;
+			}
+
+			.full-width-image{
+				height:350px;
+			}
+
+			.modern-slider{
+				height:320px;
+			}
+
+			.modern-slider img{
+				height:320px;
+			}
+
+			footer h2{
+				font-size:35px;
+			}
+		}
+
+	</style>
+
+</head>
+
+<body>
+
+	<!-- NAVBAR -->
+
+	<nav>
+
+		<ul>
+
+			<li><a href="../index.html#contact">contact</a></li>
+
+			<li>works</li>
+
+			<li>experience</li>
+
+			<li class="empty"></li>
+
+			<li><a href="profil.html">profil</a></li>
+
+			<li>
+				<a href="https://instagram.com/mustika_telur" target="_blank">
+					instagram
+				</a>
+			</li>
+
+			<li>linkedin</li>
+
+		</ul>
+
+	</nav>
+
+	<div class="project-container">
+
+		<!-- HERO -->
+
+		<div class="image-container">
+
+			<!-- GANTI FOTO SENDIRI -->
+			<img src="./img/Profil_kandang.jpeg" class="full-width-image">
+
+			<h1 class="project-title">
+				Usaha Peternakan<br>
+				Ayam Petelur
+			</h1>
+
+		</div>
+
+		<!-- BREADCRUMB -->
+
+		<div class="breadcrumb">
+
+			<a href="../index.html">Home</a> /
+			Usaha Peternakan Ayam Petelur
+
+		</div>
+
+		<!-- ABOUT -->
+
+		<section class="project">
+
+			<div class="container">
+
+				<h2>Tentang Usaha</h2>
+
+				<p>
+					Usaha peternakan ayam petelur ini berfokus pada produksi telur segar berkualitas untuk memenuhi kebutuhan masyarakat setiap hari.
+				</p>
+
+				<p>
+					Saya terlibat langsung dalam proses perawatan ayam, pengumpulan telur, hingga distribusi kepada pelanggan.
+				</p>
+
+				<!-- HIGHLIGHT -->
+
+				<div class="highlight-box">
+
+					<div class="highlight-card">
+
+						<h3>Telur Segar</h3>
+
+						<p>
+							Produksi telur dilakukan setiap hari dengan menjaga kualitas dan kebersihan kandang.
+						</p>
+
+					</div>
+
+					<div class="highlight-card">
+
+						<h3>Perawatan Rutin</h3>
+
+						<p>
+							Ayam petelur dirawat secara rutin agar tetap sehat dan produktif.
+						</p>
+
+					</div>
+
+					<div class="highlight-card">
+
+						<h3>Distribusi Cepat</h3>
+
+						<p>
+							Telur langsung didistribusikan agar tetap segar saat diterima pelanggan.
+						</p>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</section>
+
+		<!-- STATISTIK -->
+
+		<section class="project maroon">
+
+			<div class="container">
+
+				<h2>Statistik Usaha</h2>
+
+				<div class="stats">
+
+					<div class="stat-box">
+
+						<h3>120+</h3>
+
+						<p>Telur diproduksi setiap hari</p>
+
+					</div>
+
+					<div class="stat-box">
+
+						<h3>20+</h3>
+
+						<p>Pelanggan tetap</p>
+
+					</div>
+
+					<div class="stat-box">
+
+						<h3>5+</h3>
+
+						<p>Tahun pengalaman usaha</p>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</section>
+
+		<!-- WHY CHOOSE US -->
+
+		<section class="project">
+
+			<div class="container">
+
+				<h2>Kenapa Memilih Kami?</h2>
+
+				<p>
+					Kami menjaga kualitas telur mulai dari perawatan ayam, kebersihan kandang, hingga proses distribusi agar pelanggan mendapatkan produk terbaik setiap hari.
+				</p>
+
+				<div class="why-us">
+
+					<div class="why-card">
+
+						<h3>Kualitas Terjaga</h3>
+
+						<p>
+							Telur selalu diperiksa sebelum masuk proses distribusi.
+						</p>
+
+					</div>
+
+					<div class="why-card">
+
+						<h3>Kandang Bersih</h3>
+
+						<p>
+							Kebersihan kandang menjadi prioritas utama dalam menjaga kesehatan ayam.
+						</p>
+
+					</div>
+
+					<div class="why-card">
+
+						<h3>Pelayanan Cepat</h3>
+
+						<p>
+							Distribusi dilakukan rutin untuk menjaga kesegaran telur.
+						</p>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</section>
+
+		<!-- PROSES PRODUKSI -->
+
+		<section class="project maroon">
+
+			<div class="container">
+
+				<h2>Proses Produksi</h2>
+
+				<ul>
+
+					<li>Pemberian pakan secara rutin</li>
+
+					<li>Perawatan kandang dan kebersihan</li>
+
+					<li>Pengambilan telur setiap hari</li>
+
+					<li>Penyortiran telur berkualitas</li>
+
+					<li>Distribusi ke pelanggan</li>
+
+				</ul>
+
+			</div>
+
+		</section>
+
+		<!-- GALERI -->
+
+		<section class="project">
+
+			<div class="container">
+
+				<h2>Galeri Peternakan</h2>
+
+				<div class="modern-slider" id="slider">
+
+					<img src="./img/gallery1.jpg" class="active">
+
+					<img src="./img/gallery2.jpg">
+
+					<img src="./img/gallery3.jpg">
+
+					<img src="./img/gallery4.jpg">
+
+					<div class="slider-dots">
+
+						<span class="dot active"></span>
+
+						<span class="dot"></span>
+
+						<span class="dot"></span>
+
+						<span class="dot"></span>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</section>
+
+	</div>
+
+	<!-- FOOTER -->
+
+	<footer id="contact">
+
+		<h2>
+			Tertarik bekerja sama<br>
+			atau memesan telur?
+		</h2>
+
+		<p>
+			WhatsApp : 085756226938
+		</p>
+
+		<p>
+			Instagram :
+			<a href="https://instagram.com/mustika_telur" target="_blank">
+				@mustika_telur
+			</a>
+		</p>
+
+		<a href="https://wa.me/6285756226938" target="_blank" class="button">
+			Pesan Sekarang
+		</a>
+
+	</footer>
+
+	<script src="javascript/slider.js"></script>
+
+</body>
+
+</html>

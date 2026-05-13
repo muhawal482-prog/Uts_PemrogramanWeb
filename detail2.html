@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title>Aktivitas Harian Peternakan</title>
+
+	<link rel="stylesheet" href="css/bootstrap-grid.css" type="text/css">
+
+	<!-- FONT BARU -->
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+	<style>
+
+		/* =========================
+		   GLOBAL
+		========================= */
+
+		body{
+			margin:0;
+			font-family:'Manrope', sans-serif;
+			background:#f7f1f1;
+			padding-top:90px;
+			color:#333;
+		}
+
+		img{
+			max-width:100%;
+			display:block;
+		}
+
+		h1,h2,h3{
+			font-family:'Cormorant Garamond', serif;
+			font-weight:600;
+			letter-spacing:1px;
+		}
+
+		/* =========================
+		   NAVBAR
+		========================= */
+
+		nav{
+			background:#5c0a18;
+			position:fixed;
+			top:0;
+			left:0;
+			width:100%;
+			z-index:999;
+			box-shadow:0 5px 20px rgba(0,0,0,0.2);
+		}
+
+		nav ul{
+			margin:0;
+			padding:24px;
+			display:flex;
+			justify-content:center;
+			align-items:center;
+			gap:40px;
+			list-style:none;
+			flex-wrap:wrap;
+		}
+
+		nav ul li{
+			font-size:13px;
+			font-weight:600;
+			text-transform:uppercase;
+			letter-spacing:1px;
+		}
+
+		nav ul li a{
+			color:white;
+			text-decoration:none;
+			transition:0.3s;
+		}
+
+		nav ul li a:hover{
+			color:#ffd6de;
+		}
+
+		.empty{
+			width:80px;
+			border-top:2px solid rgba(255,255,255,0.5);
+		}
+
+		/* =========================
+		   CONTAINER
+		========================= */
+
+		.project-container{
+			max-width:1200px;
+			margin:auto;
+			background:white;
+			box-shadow:0 0 30px rgba(0,0,0,0.08);
+		}
+
+		/* =========================
+		   HERO
+		========================= */
+
+		.hero{
+			position:relative;
+			overflow:hidden;
+		}
+
+		.hero img{
+			width:100%;
+			height:650px;
+			object-fit:cover;
+			filter:brightness(70%);
+		}
+
+		.hero-overlay{
+			position:absolute;
+			top:0;
+			left:0;
+			width:100%;
+			height:100%;
+			background:rgba(0,0,0,0.35);
+		}
+
+		.hero-text{
+			position:absolute;
+			top:50%;
+			left:50%;
+			transform:translate(-50%,-50%);
+			text-align:center;
+			color:white;
+			z-index:2;
+		}
+
+		.hero-text h1{
+			font-size:78px;
+			line-height:115%;
+			margin-bottom:20px;
+		}
+
+		.hero-text p{
+			font-size:20px;
+			letter-spacing:1px;
+		}
+
+		/* =========================
+		   SECTION
+		========================= */
+
+		.detail-section{
+			padding:90px 80px;
+		}
+
+		.soft-bg{
+			background:#ecd5d9;
+		}
+
+		h2{
+			font-size:55px;
+			color:#5c0a18;
+			margin-bottom:30px;
+		}
+
+		p{
+			font-size:18px;
+			line-height:200%;
+			color:#444;
+		}
+
+		/* =========================
+		   INFO BOX
+		========================= */
+
+		.info-box{
+			margin-top:40px;
+			background:white;
+			padding:40px;
+			border-radius:25px;
+			box-shadow:0 8px 25px rgba(0,0,0,0.08);
+		}
+
+		/* =========================
+		   TIMELINE
+		========================= */
+
+		.timeline{
+			margin-top:50px;
+		}
+
+		.timeline-item{
+			background:white;
+			padding:30px;
+			border-radius:20px;
+			margin-bottom:25px;
+			box-shadow:0 5px 18px rgba(0,0,0,0.06);
+			transition:0.3s;
+		}
+
+		.timeline-item:hover{
+			transform:translateY(-4px);
+		}
+
+		.timeline-item h3{
+			color:#5c0a18;
+			font-size:30px;
+			margin-bottom:10px;
+		}
+
+		/* =========================
+		   STATS
+		========================= */
+
+		.stats{
+			display:flex;
+			gap:25px;
+			flex-wrap:wrap;
+			margin-top:50px;
+			justify-content:center;
+		}
+
+		.stat-box{
+			background:white;
+			padding:35px;
+			width:220px;
+			text-align:center;
+			border-radius:25px;
+			box-shadow:0 8px 25px rgba(0,0,0,0.08);
+			transition:0.3s;
+		}
+
+		.stat-box:hover{
+			transform:translateY(-5px);
+		}
+
+		.stat-box h3{
+			font-size:50px;
+			color:#5c0a18;
+			margin:0;
+		}
+
+		/* =========================
+		   GALLERY
+		========================= */
+
+		.gallery-section{
+			padding:90px 80px;
+		}
+
+		.slider{
+			position:relative;
+			overflow:hidden;
+			border-radius:25px;
+			box-shadow:0 10px 30px rgba(0,0,0,0.12);
+		}
+
+		.slides{
+			display:none;
+		}
+
+		.slides img{
+			width:100%;
+			height:600px;
+			object-fit:cover;
+			cursor:pointer;
+		}
+
+		.fade{
+			animation:fade 1s;
+		}
+
+		@keyframes fade{
+			from{opacity:.4}
+			to{opacity:1}
+		}
+
+		.dots{
+			text-align:center;
+			margin-top:25px;
+		}
+
+		.dot{
+			height:14px;
+			width:14px;
+			margin:0 6px;
+			background:#d9b2bb;
+			border-radius:50%;
+			display:inline-block;
+			cursor:pointer;
+			transition:0.3s;
+		}
+
+		.active{
+			background:#5c0a18;
+			transform:scale(1.2);
+		}
+
+		/* =========================
+		   CONTACT
+		========================= */
+
+		.contact-box{
+			background:#5c0a18;
+			color:white;
+			text-align:center;
+			padding:100px 20px;
+		}
+
+		.contact-box h2{
+			font-size:55px;
+			color:white;
+		}
+
+		.contact-box p{
+			color:#f6dfe5;
+			font-size:20px;
+		}
+
+		.contact-btn{
+			display:inline-block;
+			padding:14px 34px;
+			margin:12px;
+			border:2px solid white;
+			border-radius:40px;
+			color:white;
+			text-decoration:none;
+			font-weight:600;
+			transition:0.3s;
+		}
+
+		.contact-btn:hover{
+			background:white;
+			color:#5c0a18;
+			transform:translateY(-3px);
+		}
+
+		/* =========================
+		   FOOTER
+		========================= */
+
+		footer{
+			background:#43000b;
+			color:white;
+			text-align:center;
+			padding:35px;
+			font-size:15px;
+		}
+
+		/* =========================
+		   RESPONSIVE
+		========================= */
+
+		@media screen and (max-width:768px){
+
+			body{
+				padding-top:120px;
+			}
+
+			nav ul{
+				gap:15px;
+				padding:18px 10px;
+			}
+
+			nav ul li{
+				font-size:11px;
+			}
+
+			.empty{
+				display:none;
+			}
+
+			.hero img{
+				height:350px;
+			}
+
+			.hero-text h1{
+				font-size:42px;
+			}
+
+			.hero-text p{
+				font-size:15px;
+			}
+
+			.detail-section,
+			.gallery-section{
+				padding:45px 25px;
+			}
+
+			h2{
+				font-size:38px;
+			}
+
+			.slides img{
+				height:280px;
+			}
+
+			.contact-box h2{
+				font-size:38px;
+			}
+		}
+
+	</style>
+
+</head>
+
+<body>
+
+	<!-- NAVBAR -->
+
+	<nav>
+
+		<ul>
+
+			<li><a href="index.html#contact">Contact</a></li>
+
+			<li><a href="index.html">Works</a></li>
+
+			<li><a href="index.html">Experience</a></li>
+
+			<li class="empty"></li>
+
+			<li><a href="profil.html">Profil</a></li>
+
+			<li>
+				<a href="https://instagram.com/mustika_telur" target="_blank">
+					Instagram
+				</a>
+			</li>
+
+			<li><a href="#">LinkedIn</a></li>
+
+		</ul>
+
+	</nav>
+
+	<div class="project-container">
+
+		<!-- HERO -->
+
+		<section class="hero">
+
+			<img src="img/aktivitas2.jpeg" alt="aktivitas">
+
+			<div class="hero-overlay"></div>
+
+			<div class="hero-text">
+
+				<h1>
+					Aktivitas Harian<br>
+					Peternakan
+				</h1>
+
+				<p>
+					Kegiatan rutin menjaga kualitas telur setiap hari
+				</p>
+
+			</div>
+
+		</section>
+
+		<!-- OVERVIEW -->
+
+		<section class="detail-section">
+
+			<h2>Overview</h2>
+
+			<p>
+				Kegiatan harian di peternakan dilakukan secara rutin mulai dari pemberian pakan, pengecekan kondisi kandang, pengambilan telur, hingga menjaga kebersihan area peternakan.
+			</p>
+
+			<div class="info-box">
+
+				<p>
+					Semua proses dilakukan dengan teliti agar kualitas telur tetap terjaga dan ayam berada dalam kondisi sehat setiap hari.
+				</p>
+
+			</div>
+
+			<!-- STATS -->
+
+			<div class="stats">
+
+				<div class="stat-box">
+
+					<h3>2x</h3>
+
+					<p>Pemberian Pakan</p>
+
+				</div>
+
+				<div class="stat-box">
+
+					<h3>500+</h3>
+
+					<p>Telur / Hari</p>
+
+				</div>
+
+				<div class="stat-box">
+
+					<h3>100%</h3>
+
+					<p>Kebersihan Kandang</p>
+
+				</div>
+
+			</div>
+
+		</section>
+
+		<!-- TIMELINE -->
+
+		<section class="detail-section soft-bg">
+
+			<h2>Timeline Aktivitas</h2>
+
+			<div class="timeline">
+
+				<div class="timeline-item">
+
+					<h3>06:00 Pagi</h3>
+
+					<p>
+						Pemberian pakan dan pengecekan kondisi ayam petelur.
+					</p>
+
+				</div>
+
+				<div class="timeline-item">
+
+					<h3>09:00 Pagi</h3>
+
+					<p>
+						Pembersihan kandang dan area sekitar peternakan.
+					</p>
+
+				</div>
+
+				<div class="timeline-item">
+
+					<h3>12:00 Siang</h3>
+
+					<p>
+						Pengambilan dan penyortiran telur hasil produksi.
+					</p>
+
+				</div>
+
+				<div class="timeline-item">
+
+					<h3>16:00 Sore</h3>
+
+					<p>
+						Pengecekan ulang kandang dan persiapan distribusi telur.
+					</p>
+
+				</div>
+
+			</div>
+
+		</section>
+
+		<!-- TANTANGAN -->
+
+		<section class="detail-section">
+
+			<h2>Tantangan Harian</h2>
+
+			<p>
+				Menjaga kualitas produksi membutuhkan perhatian terhadap kesehatan ayam, kebersihan kandang, dan kualitas pakan setiap hari.
+			</p>
+
+			<p>
+				Perubahan cuaca dan kondisi lingkungan menjadi faktor penting yang harus diperhatikan agar produksi telur tetap stabil.
+			</p>
+
+		</section>
+
+		<!-- GALLERY -->
+
+		<section class="gallery-section">
+
+			<h2>Gallery Activity</h2>
+
+			<div class="slider">
+
+				<div class="slides fade">
+					<img src="img/gallery1.jpg">
+				</div>
+
+				<div class="slides fade">
+					<img src="img/gallery2.jpg">
+				</div>
+
+				<div class="slides fade">
+					<img src="img/gallery3.jpg">
+				</div>
+
+				<div class="slides fade">
+					<img src="img/gallery4.jpg">
+				</div>
+
+			</div>
+
+			<div class="dots">
+
+				<span class="dot"></span>
+				<span class="dot"></span>
+				<span class="dot"></span>
+				<span class="dot"></span>
+
+			</div>
+
+		</section>
+
+		<!-- CONTACT -->
+
+		<section class="contact-box">
+
+			<h2>
+				Tertarik melihat lebih banyak?
+			</h2>
+
+			<p>
+				Hubungi saya melalui WhatsApp atau Instagram
+			</p>
+
+			<a href="https://wa.me/6285756226938" class="contact-btn">
+				WhatsApp
+			</a>
+
+			<a href="https://instagram.com/mustika_telur" class="contact-btn">
+				Instagram
+			</a>
+
+		</section>
+
+	</div>
+
+	<footer>
+
+		<p>
+			Designed & Developed by Awal Fajrin
+		</p>
+
+	</footer>
+
+	<script>
+
+		let slideIndex = 0;
+
+		showSlides();
+
+		function showSlides(){
+
+			let i;
+
+			let slides =
+			document.getElementsByClassName("slides");
+
+			let dots =
+			document.getElementsByClassName("dot");
+
+			for(i = 0; i < slides.length; i++){
+
+				slides[i].style.display = "none";
+
+			}
+
+			slideIndex++;
+
+			if(slideIndex > slides.length){
+
+				slideIndex = 1;
+
+			}
+
+			for(i = 0; i < dots.length; i++){
+
+				dots[i].className =
+				dots[i].className.replace(" active","");
+
+			}
+
+			slides[slideIndex-1].style.display = "block";
+
+			dots[slideIndex-1].className += " active";
+
+			setTimeout(showSlides, 3500);
+
+		}
+
+	</script>
+
+</body>
+</html>

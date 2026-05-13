@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title>Proses Distribusi Telur</title>
+
+	<link rel="stylesheet" href="css/bootstrap-grid.css" type="text/css">
+
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Inknut+Antiqua:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+	<style>
+
+		/* ================= GLOBAL ================= */
+
+		body{
+			margin:0;
+			font-family:'IBM Plex Mono', monospace;
+			background:#f6efef;
+			padding-top:90px;
+			color:#333;
+		}
+
+		img{
+			max-width:100%;
+			display:block;
+		}
+
+		h1,h2{
+			font-family:'Inknut Antiqua', serif;
+			font-weight:normal;
+		}
+
+		/* ================= NAVBAR ================= */
+
+		nav{
+			background:#6d0012;
+			position:fixed;
+			top:0;
+			left:0;
+			width:100%;
+			z-index:999;
+			box-shadow:0 5px 20px rgba(0,0,0,0.2);
+		}
+
+		nav ul{
+			margin:0;
+			padding:22px;
+			display:flex;
+			justify-content:center;
+			align-items:center;
+			gap:40px;
+			list-style:none;
+			flex-wrap:wrap;
+		}
+
+		nav ul li{
+			font-size:13px;
+			font-weight:600;
+			text-transform:uppercase;
+			letter-spacing:1px;
+		}
+
+		nav ul li a{
+			color:white;
+			text-decoration:none;
+			transition:0.3s;
+			padding-bottom:5px;
+		}
+
+		nav ul li a:hover{
+			color:#ffd9e1;
+			border-bottom:2px solid white;
+		}
+
+		.empty{
+			width:80px;
+			border-top:2px solid rgba(255,255,255,0.4);
+		}
+
+		/* ================= CONTAINER ================= */
+
+		.project-container{
+			max-width:1200px;
+			margin:auto;
+			background:white;
+			box-shadow:0 0 30px rgba(0,0,0,0.08);
+		}
+
+		/* ================= HERO ================= */
+
+		.hero{
+			position:relative;
+			overflow:hidden;
+		}
+
+		.hero img{
+			width:100%;
+			height:600px;
+			object-fit:cover;
+		}
+
+		.hero-overlay{
+			position:absolute;
+			top:0;
+			left:0;
+			width:100%;
+			height:100%;
+			background:rgba(50,0,0,0.4);
+		}
+
+		.hero-text{
+			position:absolute;
+			top:50%;
+			left:50%;
+			transform:translate(-50%,-50%);
+			text-align:center;
+			color:white;
+			z-index:2;
+		}
+
+		.hero-text h1{
+			font-size:65px;
+			line-height:120%;
+			margin-bottom:20px;
+		}
+
+		.hero-text p{
+			font-size:20px;
+			letter-spacing:1px;
+		}
+
+		/* ================= SECTION ================= */
+
+		.detail-section{
+			padding:80px;
+		}
+
+		.soft-bg{
+			background:#f0d6dc;
+		}
+
+		.detail-section h2{
+			font-size:42px;
+			color:#6d0012;
+			margin-bottom:30px;
+		}
+
+		.detail-section p{
+			font-size:18px;
+			line-height:190%;
+			color:#444;
+		}
+
+		.info-box{
+			margin-top:40px;
+			background:white;
+			padding:35px;
+			border-radius:25px;
+			box-shadow:0 5px 20px rgba(0,0,0,0.06);
+		}
+
+		.custom-list{
+			padding-left:20px;
+			line-height:230%;
+			font-size:18px;
+		}
+
+		/* ================= STATS ================= */
+
+		.stats{
+			display:flex;
+			justify-content:center;
+			gap:30px;
+			margin-top:50px;
+			flex-wrap:wrap;
+		}
+
+		.stat-box{
+			background:white;
+			padding:35px;
+			border-radius:25px;
+			width:220px;
+			text-align:center;
+			box-shadow:0 5px 20px rgba(0,0,0,0.08);
+		}
+
+		.stat-box h3{
+			font-size:45px;
+			color:#6d0012;
+			margin-bottom:10px;
+		}
+
+		/* ================= GALLERY ================= */
+
+		.gallery-section{
+			padding:80px;
+			background:white;
+		}
+
+		.gallery-section h2{
+			font-size:42px;
+			color:#6d0012;
+			margin-bottom:40px;
+		}
+
+		.slider{
+			position:relative;
+			overflow:hidden;
+			border-radius:25px;
+		}
+
+		.slides{
+			display:none;
+		}
+
+		.slides img{
+			width:100%;
+			height:550px;
+			object-fit:cover;
+			border-radius:25px;
+			cursor:pointer;
+		}
+
+		.fade{
+			animation:fade 1s;
+		}
+
+		@keyframes fade{
+			from{opacity:.4}
+			to{opacity:1}
+		}
+
+		.dots{
+			text-align:center;
+			margin-top:25px;
+		}
+
+		.dot{
+			height:15px;
+			width:15px;
+			margin:0 7px;
+			background:#ddb7c0;
+			border-radius:50%;
+			display:inline-block;
+			cursor:pointer;
+			transition:0.3s;
+		}
+
+		.active{
+			background:#6d0012;
+			transform:scale(1.2);
+		}
+
+		/* ================= CONTACT ================= */
+
+		.contact-box{
+			background:#6d0012;
+			color:white;
+			text-align:center;
+			padding:90px 20px;
+		}
+
+		.contact-box h2{
+			font-size:48px;
+			margin-bottom:20px;
+		}
+
+		.contact-box p{
+			font-size:18px;
+			color:#f5dfe5;
+			margin-bottom:40px;
+		}
+
+		.contact-btn{
+			display:inline-block;
+			padding:14px 32px;
+			margin:10px;
+			border:2px solid white;
+			border-radius:40px;
+			color:white;
+			text-decoration:none;
+			font-weight:600;
+			transition:0.3s;
+		}
+
+		.contact-btn:hover{
+			background:white;
+			color:#6d0012;
+		}
+
+		/* ================= FOOTER ================= */
+
+		footer{
+			background:#4b000c;
+			color:white;
+			text-align:center;
+			padding:30px;
+		}
+
+	</style>
+
+</head>
+
+<body>
+
+	<!-- NAVBAR -->
+
+	<nav>
+
+		<ul>
+
+			<li><a href="index.html#contact">Contact</a></li>
+
+			<li><a href="index.html">Works</a></li>
+
+			<li><a href="index.html">Experience</a></li>
+
+			<li class="empty"></li>
+
+			<li><a href="profil.html">Profil</a></li>
+
+			<li><a href="https://instagram.com/mustika_telur" target="_blank">Instagram</a></li>
+
+			<li><a href="#">LinkedIn</a></li>
+
+		</ul>
+
+	</nav>
+
+	<div class="project-container">
+
+		<!-- HERO -->
+
+		<section class="hero">
+
+			<!-- GANTI FOTO SENDIRI -->
+			<img src="img/Proses.jpeg" alt="Distribusi Telur">
+
+			<div class="hero-overlay"></div>
+
+			<div class="hero-text">
+
+				<h1>
+					Proses Distribusi<br>
+					Telur
+				</h1>
+
+				<p>
+					Menjaga kualitas telur hingga sampai ke pelanggan
+				</p>
+
+			</div>
+
+		</section>
+
+		<!-- OVERVIEW -->
+
+		<section class="detail-section">
+
+			<h2>Project Overview</h2>
+
+			<p>
+				Halaman ini menjelaskan proses distribusi telur mulai dari sortir hasil produksi, pengemasan, hingga pengiriman ke pelanggan dan toko.
+			</p>
+
+			<div class="info-box">
+
+				<p>
+					Setiap telur diperiksa kualitasnya terlebih dahulu sebelum masuk tahap distribusi agar tetap segar dan aman saat diterima pelanggan.
+				</p>
+
+			</div>
+
+		</section>
+
+		<!-- DISTRIBUTION PROCESS -->
+
+		<section class="detail-section soft-bg">
+
+			<h2>Proses Distribusi</h2>
+
+			<ul class="custom-list">
+
+				<li>Pengumpulan hasil produksi telur</li>
+
+				<li>Penyortiran telur berdasarkan kualitas</li>
+
+				<li>Pengemasan menggunakan tray telur</li>
+
+				<li>Pendistribusian ke pelanggan dan toko</li>
+
+				<li>Menjaga kualitas selama proses pengiriman</li>
+
+			</ul>
+
+		</section>
+
+		<!-- CHALLENGE -->
+
+		<section class="detail-section">
+
+			<h2>Tantangan Distribusi</h2>
+
+			<p>
+				Menjaga kualitas telur selama pengiriman membutuhkan penanganan yang baik agar telur tidak rusak dan tetap segar saat diterima pelanggan.
+			</p>
+
+			<p>
+				Kondisi jalan, cuaca, dan proses pengemasan menjadi faktor penting dalam proses distribusi telur setiap hari.
+			</p>
+
+		</section>
+
+		<!-- STATS -->
+
+		<section class="detail-section soft-bg">
+
+			<h2>Statistik Distribusi</h2>
+
+			<div class="stats">
+
+				<div class="stat-box">
+
+					<h3>500+</h3>
+
+					<p>Telur didistribusikan setiap hari</p>
+
+				</div>
+
+				<div class="stat-box">
+
+					<h3>20+</h3>
+
+					<p>Pelanggan tetap</p>
+
+				</div>
+
+				<div class="stat-box">
+
+					<h3>100%</h3>
+
+					<p>Telur segar & berkualitas</p>
+
+				</div>
+
+			</div>
+
+		</section>
+
+		<!-- GALLERY -->
+
+		<section class="gallery-section">
+
+			<h2>Gallery Distribution</h2>
+
+			<div class="slider">
+
+				<div class="slides fade">
+					<img src="img/gallery1.jpg">
+				</div>
+
+				<div class="slides fade">
+					<img src="img/gallery2.jpg">
+				</div>
+
+				<div class="slides fade">
+					<img src="img/gallery3.jpg">
+				</div>
+
+				<div class="slides fade">
+					<img src="img/gallery4.jpg">
+				</div>
+
+			</div>
+
+			<div class="dots">
+
+				<span class="dot"></span>
+				<span class="dot"></span>
+				<span class="dot"></span>
+				<span class="dot"></span>
+
+			</div>
+
+		</section>
+
+		<!-- CONTACT -->
+
+		<section class="contact-box">
+
+			<h2>
+				Tertarik bekerja sama?
+			</h2>
+
+			<p>
+				Hubungi saya melalui WhatsApp atau Instagram
+			</p>
+
+			<a href="https://wa.me/6285756226938" class="contact-btn">
+				WhatsApp
+			</a>
+
+			<a href="https://instagram.com/mustika_telur" class="contact-btn">
+				Instagram
+			</a>
+
+		</section>
+
+	</div>
+
+	<footer>
+
+		<p>
+			Designed & Developed by Awal Fajrin
+		</p>
+
+	</footer>
+
+	<script>
+
+		let slideIndex = 0;
+
+		showSlides();
+
+		function showSlides(){
+
+			let i;
+
+			let slides = document.getElementsByClassName("slides");
+
+			let dots = document.getElementsByClassName("dot");
+
+			for(i = 0; i < slides.length; i++){
+
+				slides[i].style.display = "none";
+
+			}
+
+			slideIndex++;
+
+			if(slideIndex > slides.length){
+
+				slideIndex = 1;
+
+			}
+
+			for(i = 0; i < dots.length; i++){
+
+				dots[i].className =
+				dots[i].className.replace(" active","");
+
+			}
+
+			slides[slideIndex-1].style.display = "block";
+
+			dots[slideIndex-1].className += " active";
+
+			setTimeout(showSlides, 3500);
+
+		}
+
+	</script>
+
+</body>
+</html>
